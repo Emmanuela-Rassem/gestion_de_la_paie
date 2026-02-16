@@ -1,0 +1,30 @@
+{% extends 'paie/base.html' %}
+
+{% block title %}Accueil - Gestion de Paie{% endblock %}
+
+{% block content %}
+<div style="text-align: center;">
+    <h1>Bienvenue!</h1>
+</div>
+
+<div style="text-align: center;">
+    <h2>Tableau de bord</h2>
+    <p>Bienvenue dans votre application de gestion de paie.</p>
+    
+    <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
+        <a href="{% url 'paie:liste_employes' %}" style="text-decoration: none;">
+            <div style="background: #000; color: white; padding: 30px; border-radius: 10px; width: 250px;">
+                <h3 style="margin-bottom: 10px;">👥 Employés</h3>
+                <p>Gérer la liste des employés</p>
+            </div>
+        </a>
+        
+        <a href="{% url 'paie:liste_bulletins' %}" style="text-decoration: none;">
+            <div style="background: #000; color: white; padding: 30px; border-radius: 10px; width: 250px;">
+                <h3 style="margin-bottom: 10px;">📄 Bulletins</h3>
+                <p>Gérer les bulletins de paie</p>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

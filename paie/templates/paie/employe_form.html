@@ -1,0 +1,41 @@
+{% extends 'paie/base.html' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block content %}
+
+<div class="card-employe_form"> 
+<div style="max-width: 300px; margin: 0 auto;">
+    <h1 style="text-align: center;">{{ titre }}</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        {% for field in form %}
+        <div style="margin-bottom: 20px;">
+            <label for="{{ field.id_for_label }}" style="display: block; margin-bottom: 5px; font-weight: bold;">
+                {{ field.label }}
+            </label>
+            {{ field }}
+            {% if field.errors %}
+                <div style="color: red; margin-top: 5px;">{{ field.errors }}</div>
+            {% endif %}
+            {% if field.help_text %}
+                <small style="color: #666;">{{ field.help_text }}</small>
+            {% endif %}
+        </div>
+        {% endfor %}
+        
+        <div style="display: flex; gap: 10px; justify-content: center;">
+            <button type="submit" 
+            style="background-color: black; color: white; padding: 12px 30px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
+        Enregistrer
+    </button>
+               <a href="{% url 'paie:liste_employes' %}" 
+       style="background-color: black; color: white; padding: 12px 40px; border: none; border-radius: 5px; font-weight: bold; font-size: 1rem; text-decoration: none; display: inline-block; min-width: 150px; text-align: center; cursor: pointer;">
+        Annuler
+    </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

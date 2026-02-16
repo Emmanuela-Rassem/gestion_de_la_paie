@@ -1,0 +1,59 @@
+{% extends 'paie/base.html' %}
+
+{% block title %}Liste des bulletins de paie{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 1200px; margin: 0 auto; background: white;">
+    <!-- En-tête avec titre centré -->
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h1 style="color: #333; font-size: 2rem;">Liste des bulletins de paie</h1>
+        <hr style="border: none; border-top: 2px solid #f0f0f0; width: 100px; margin: 15px auto;">
+    </div>
+    
+    {% if bulletins %}
+        <!-- Tableau avec fond noir et texte blanc -->
+        <div style="background-color: black; color: white; border-radius: 8px; padding: 20px;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #444;">
+                        <th style="padding: 15px; text-align: left; color: white;">Employé</th>
+                        <th style="padding: 15px; text-align: left; color: white;">Mois</th>
+                        <th style="padding: 15px; text-align: left; color: white;">Année</th>
+                        <th style="padding: 15px; text-align: left; color: white;">Salaire brut</th>
+                        <th style="padding: 15px; text-align: left; color: white;">Salaire net</th>
+                        <th style="padding: 15px; text-align: center; color: white;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bulletin in bulletins %}
+                    <tr style="border-bottom: 1px solid #444;">
+                        <td style="padding: 15px; color: white;">{{ bulletin.employe.nom }} {{ bulletin.employe.prenom }}</td>
+                        <td style="padding: 15px; color: white;">{{ bulletin.get_mois_display }}</td>
+                        <td style="padding: 15px; color: white;">{{ bulletin.annee }}</td>
+                        <td style="padding: 15px; color: white;">{{ bulletin.salaire_brut }} €</td>
+                        <td style="padding: 15px; color: white;">{{ bulletin.salaire_net }} €</td>
+                        <td style="padding: 15px; text-align: center;">
+                            <a href="#" style="background-color: #FFA500; color: white; padding: 5px 15px; border-radius: 3px; text-decoration: none;">PDF</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <!-- Message si aucun bulletin - fond noir et texte blanc -->
+        <div style="background-color: black; color: white; border-radius: 8px; padding: 50px; text-align: center;">
+            <p style="color: white; font-size: 1.2rem; margin-bottom: 15px;">Aucun bulletin de paie trouvé</p>
+            <p style="color: #ccc; font-size: 1rem;">Les bulletins apparaîtront ici une fois générés.</p>
+        </div>
+    {% endif %}
+    
+    <!-- Bouton retour -->
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{% url 'paie:accueil' %}" 
+           style="background-color: black; color: white; padding: 12px 40px; border-radius: 5px; text-decoration: none; display: inline-block; font-weight: bold;">
+            ← Retour à l'accueil
+        </a>
+    </div>
+</div>
+{% endblock %}

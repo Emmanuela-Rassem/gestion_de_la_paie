@@ -1,0 +1,51 @@
+{% extends 'paie/base.html' %}
+
+{% block title %}Connexion - Gestion de Paie{% endblock %}
+
+{% block content %}
+
+<style>
+    .card {
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+</style>
+<div style="background-color: black; border-radius: 10px; padding: 40px; max-width: 400px; margin: 0 auto;">
+    
+    <!-- Titre -->
+    <h1 style="color: white; text-align: center; margin-bottom: 10px;">Gestion de Paie</h1>
+    <p style="color: #ccc; text-align: center; margin-bottom: 30px;">
+        Veuillez vous connecter pour accéder à l'application
+    </p>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <!-- Champ Nom d'utilisateur -->
+        <div style="margin-bottom: 20px;">
+            <label for="username" style="color: white; display: block; margin-bottom: 5px; font-weight: bold;">
+                Nom d'utilisateur
+            </label>
+            <input type="text" name="username" id="username" required
+                   style="width: 100%; padding: 12px; border: 1px solid #444; border-radius: 5px; background-color: #333; color: white; font-size: 16px;">
+        </div>
+        
+        <!-- Champ Mot de passe -->
+        <div style="margin-bottom: 30px;">
+            <label for="password" style="color: white; display: block; margin-bottom: 5px; font-weight: bold;">
+                Mot de passe
+            </label>
+            <input type="password" name="password" id="password" required
+                   style="width: 100%; padding: 12px; border: 1px solid #444; border-radius: 5px; background-color: #333; color: white; font-size: 16px;">
+        </div>
+        
+        <!-- Bouton Se connecter (ORANGE) -->
+        <button type="submit" 
+                style="background-color: #FFA500; color: white; width: 100%; padding: 14px; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.3s;"
+                onmouseover="this.style.backgroundColor='#FF8C00'"
+                onmouseout="this.style.backgroundColor='#FFA500'">
+            Se connecter
+        </button>
+    </form>
+</div>
+{% endblock %}

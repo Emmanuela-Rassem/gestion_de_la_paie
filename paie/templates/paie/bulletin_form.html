@@ -1,0 +1,46 @@
+{% extends 'paie/base.html' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    
+    <!-- TITRE AVEC FOND GRIS -->
+    <div style="background-color: black; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+        <h1 style="text-align: center; margin: 0; color: white;">{{ titre }}</h1>
+    </div>
+    
+    <!-- Informations de l'employé -->
+    <div style="background-color: black; padding: 20px; border-radius: 8px; margin-bottom: 25px; border-left: 4px solid white;">
+        <h3 style="margin-top: 0; margin-bottom: 15px; color: white;">Informations employé</h3>
+         <p style="color: white;"><strong style="color: white;">Employé:</strong> <span style="color: white;">{{ employe.nom }} {{ employe.prenom }}</span></p>
+    <p style="color: white;"><strong style="color: white;">Service:</strong> <span style="color: white;">{{ employe.service }}</span></p>
+    <p style="color: white;"><strong style="color: white;">Salaire de base:</strong> <span style="color: white;">{{ employe.salaire_base }} €</span></p>
+</div>
+    </div>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <!-- Tableau des champs -->
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+            {% for field in form %}
+            <tr style="border-bottom: 1px solid #eee;">
+                <td style="padding: 10px; font-weight: bold;">{{ field.label }}</td>
+                <td style="padding: 10px;">{{ field }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        
+        <!-- Boutons -->
+        <div style="display: flex; gap: 15px; justify-content: center; margin-top: 30px;">
+            <button type="submit" style="background-color: black; color: white; padding: 12px 30px; border: none; border-radius: 5px; font-weight: bold; cursor: pointer;">
+                Générer le bulletin
+            </button>
+            <a href="{% url 'paie:detail_employe' employe.pk %}" style="background-color: black; color: white; padding: 12px 30px; border-radius: 5px; text-decoration: none;">
+                Annuler
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
